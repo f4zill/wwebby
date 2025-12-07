@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VisionAI – Sign In</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<nav>
+    <div class="nav-container">
+        <div class="logo">
+            <span class="logo-mark"></span>
+            <span>VisionAI</span>
+        </div>
+        <div class="nav-buttons">
+            <button class="btn-secondary" onclick="window.location.href='index.html'">Home</button>
+        </div>
+    </div>
+</nav>
+
+<div class="auth-page">
+    <div class="auth-card">
+        <h1>Sign In</h1>
+        <p class="auth-subtitle">Access your VisionAI dashboard</p>
+
+        <form class="auth-form">
+            <label>Email</label>
+            <input type="email" placeholder="you@example.com" required>
+
+            <label>Password</label>
+            <input type="password" placeholder="••••••••" required>
+
+            <button class="btn-primary btn-full" type="submit">Sign In</button>
+        </form>
+
+        <div class="auth-footer">
+            <a href="#">Forgot password?</a>
+        </div>
+    </div>
+</div>
+
+<script>
+/* re-using background canvas logic */
+const bgCanvas=document.getElementById('bg-canvas');
+const bgCtx=bgCanvas.getContext('2d');
+let points=[];
+
+function resizeCanvas(){
+ const dpr=window.devicePixelRatio||1;
+ bgCanvas.width=window.innerWidth*dpr;
+ bgCanvas.height=window.innerHeight*dpr;
+ bgCtx.setTransform(dpr,0,0,dpr,0,0);
+}
+function initPoints(){
+ points=[];
+ for(let i=0;i<40;i++){
+  points.push({
+   x:Math.random()*window.innerWidth,
+   y:Math.random()*window.innerHeight,
+   vx:(Math.random()-0.5)*0.3,
+   vy:(Math.random()-0.5)*0.3
+  });
+ }
+}
+function animate(){
+ bgCtx.clearRect(0,0,window.innerWidth,window.innerHeight);
+ for(let p of points){
+  bgCtx.beginPath();
+  bgCtx.arc(p.x,p.y,2,0,Math.PI*2);
+  bgCtx.fillStyle='#38bdf8';
+  bgCtx.fill();
+  p.x+=p.vx; p.y+=p.vy;
+  if(p.x<0||p.x>innerWidth)p.vx*=-1;
+  if(p.y<0||p.y>innerHeight)p.vy*=-1;
+ }
+ requestAnimationFrame(animate);
+}
+resizeCanvas();
+initPoints();
+animate();
+window.addEventListener('resize',()=>{resizeCanvas();initPoints();});
+</script>
+
+
+<style>
+/* use same variables */
+:root {
+    --bg-main:#050816;
+    --card-bg:#020617;
+    --card-border:#111827;
+    --text-main:#e5e7eb;
+    --text-muted:#9ca3af;
+    --primary:#2563eb;
+    --accent:#f97316;
+}
+
+/* Shared global styling copied from main */
+html,body{
+ background:var(--bg-main);
+ color:var(--text-main);
+ margin:0;
+ padding:0;
+ font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+ overflow-x:hidden;
+}
+
+/* canvas bg */
+#bg-canvas{
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ background:var(--bg-main);
+}
+
+/* nav minimal */
+nav{
+ position:fixed;top:0;width:100%;
+ background:rgba(5,8,22,0.95);
+ border-bottom:1px solid #0f172a;
+ padding:.7rem 1.4rem;
+ backdrop-filter:blur(18px);
+ z-index:1000;
+}
+.nav-container{
+ max-width:1200px;margin:0 auto;
+ display:flex;justify-content:space-between;align-items:center;
+}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.3rem;color:#fff;}
+.logo-mark{width:16px;height:16px;border:2px solid var(--accent);border-radius:3px;}
+
+.btn-primary,.btn-secondary{
+ border-radius:999px;
+ padding:.55rem 1.2rem;
+ cursor:pointer;
+ font-size:.9rem;
+}
+.btn-primary{
+ background:var(--primary);border:none;color:#fff;
+}
+.btn-full{width:100%;}
+
+.btn-secondary{
+ background:transparent;border:1px solid #4b5563;color:var(--text-main);
+}
+
+/* page */
+.auth-page{
+ padding-top:100px;
+ display:flex;justify-content:center;align-items:center;
+ min-height:100vh;
+}
+.auth-card{
+ background:var(--card-bg);
+ border:1px solid var(--card-border);
+ border-radius:1.2rem;
+ padding:2.2rem;
+ width:90%;max-width:380px;
+ box-shadow:0 18px 45px rgba(3,7,18,.9);
+}
+.auth-card h1{
+ margin-bottom:.3rem;font-size:1.6rem;color:#fff;
+}
+.auth-subtitle{
+ color:var(--text-muted);
+ margin-bottom:1.4rem;
+ font-size:.9rem;
+}
+
+.auth-form{display:flex;flex-direction:column;gap:1rem;}
+.auth-form label{font-size:.85rem;color:var(--text-muted);}
+.auth-form input{
+ background:#020617;
+ border:1px solid #1f2937;
+ padding:.7rem .8rem;
+ color:var(--text-main);
+ border-radius:.5rem;
+ font-size:.9rem;
+}
+.auth-footer{
+ margin-top:1rem;text-align:center;
+}
+.auth-footer a{
+ font-size:.85rem;color:var(--primary);text-decoration:none;
+}
+</style>
+
+</body>
+</html>

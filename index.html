@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Realitycheck</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo" onclick="loadPage('home')">
+                <span class="logo-mark"></span>
+                <span>Realitycheck</span>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#" class="nav-link active" data-page="home" onclick="loadPage('home', this); return false;">Home</a></li>
+                <li><a href="#" class="nav-link" data-page="product" onclick="loadPage('product', this); return false;">Product</a></li>
+                <li><a href="#" class="nav-link" data-page="about" onclick="loadPage('about', this); return false;">About</a></li>
+                <li><a href="#" class="nav-link" data-page="how-it-works" onclick="loadPage('how-it-works', this); return false;">How It Works</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn-secondary" onclick="window.location.href='signin.html'">Sign In</button>
+                <button class="btn-primary">Get Started</button>
+                <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content Container -->
+    <div id="page-container"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#" onclick="loadPage('product'); return false;">Features</a></li>
+                    <li><a href="#" onclick="loadPage('product'); return false;">Pricing</a></li>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">API Reference</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#" onclick="loadPage('about'); return false;">About</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Tutorials</a></li>
+                    <li><a href="#">Case Studies</a></li>
+                    <li><a href="#">Community</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Security</a></li>
+                    <li><a href="#">Compliance</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 VisionAI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Page templates
+        const pages = {
+            home: `
+                <section class="hero">
+                    <div class="hero-container hero-grid">
+                        <div class="hero-left">
+                            <div class="badge">New · Image & Video Authenticity Detection</div>
+                            <h1>Detect AI Usage in Images and Deepfakes in Video</h1>
+                            <p>
+                                VisionAI is a lightweight SaaS platform with three specialized models:
+                                one for portrait authenticity, one for AI-generated images, and one
+                                for deepfake video detection. It is portable, efficient, and can
+                                reach up to around 90% accuracy depending on the use case and data.
+                            </p>
+                            <div class="hero-buttons">
+                                <button class="btn-primary">Get the Software</button>
+                                <button class="btn-secondary">Media Guide</button>
+                            </div>
+                            <div class="hero-metrics">
+                                <div class="metric-card">
+                                    <span class="metric-value">Multi-model</span>
+                                    <span class="metric-label">Portrait, AI-image & deepfake video</span>
+                                </div>
+                                <div class="metric-card">
+                                    <span class="metric-value">Up to ~90%</span>
+                                    <span class="metric-label">Reported benchmark accuracy</span>
+                                </div>
+                                <div class="metric-card">
+                                    <span class="metric-value">SaaS & portable</span>
+                                    <span class="metric-label">Cloud, on-device & container-ready</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hero-right">
+                            <div class="hero-image-card">
+                                <div class="hero-image-header">
+                                    <span>Media Scan · Demo Output</span>
+                                    <span class="status-dot"></span>
+                                </div>
+                                <div class="hero-image-split">
+                                    <div class="split-column">
+                                        <h3>Portrait Image</h3>
+                                        <div class="img-placeholder">
+                                            <span class="img-label">PORTRAIT MODEL</span>
+                                        </div>
+                                        <p class="confidence">Returns an authenticity score and flags suspected AI use.</p>
+                                    </div>
+                                    <div class="split-column">
+                                        <h3>AI / Deepfake</h3>
+                                        <div class="img-placeholder img-placeholder-alt">
+                                            <span class="img-label">AI / VIDEO</span>
+                                        </div>
+                                        <p class="confidence">Identifies AI-generated images and deepfake video segments.</p>
+                                    </div>
+                                </div>
+                                <div class="hero-image-footer">
+                                    <p>Three specialized models routed through a single, simple API.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="features-preview">
+                    <div class="section-header">
+                        <h2>Purpose-Built for Modern Media</h2>
+                        <p>One API to check portraits, images, and video clips for AI and deepfake usage.</p>
+                    </div>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon-circle">01</div>
+                            <h3>Three Specialized Models</h3>
+                            <p>
+                                Dedicated models for portrait authenticity, generic AI-generated images,
+                                and deepfake video detection, each tuned for its own task.
+                            </p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon-circle">02</div>
+                            <h3>Portable & Lightweight</h3>
+                            <p>
+                                Designed to be small and efficient so you can run it as SaaS,
+                                in containers, or on edge devices without heavy infrastructure.
+                            </p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon-circle">03</div>
+                            <h3>Production-Ready SaaS</h3>
+                            <p>
+                                A unified API, authentication, monitoring, and logging to plug
+                                directly into content platforms, verification flows, and internal tools.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cta-section">
+                    <div class="cta-content">
+                        <h2>Add Authenticity Checks to Your Stack</h2>
+                        <p>
+                            Use VisionAI as a single service to screen portraits, static images, and
+                            video clips for AI usage and deepfakes before they go live.
+                        </p>
+                        <div class="cta-actions">
+                            <button class="btn-primary btn-large">Get API Access</button>
+                            <button class="btn-secondary btn-large">View Integration Guide</button>
+                        </div>
+                    </div>
+                </section>
+            `,
+            
+            product: `
+                <section class="page-hero">
+                    <div class="hero-container">
+                        <h1>Product</h1>
+                        <p>A lightweight, multi-model service for AI and deepfake detection.</p>
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <div class="section-header centered">
+                        <h2>Core Models & Platform</h2>
+                        <p>Three models, one API, built to be portable and efficient.</p>
+                    </div>
+                    <div class="features-grid-large">
+                        <div class="feature-card align-left">
+                            <div class="feature-icon-circle small">PM</div>
+                            <h3>Portrait Authenticity Model</h3>
+                            <p>
+                                A model focused on human portraits. It estimates whether a face-centric
+                                image is likely to be a real capture or AI-generated/strongly manipulated.
+                            </p>
+                            <ul class="feature-list">
+                                <li>Optimized for profile and ID-style images</li>
+                                <li>Flags likely synthetic or heavily edited portraits</li>
+                                <li>Useful for KYC, onboarding, and moderation</li>
+                            </ul>
+                        </div>
+                        <div class="feature-card align-left">
+                            <div class="feature-icon-circle small">IM</div>
+                            <h3>Image AI-Usage Model</h3>
+                            <p>
+                                A general-purpose detector that focuses on AI usage in non-portrait images:
+                                scenes, objects, and graphics generated or heavily modified by AI.
+                            </p>
+                            <ul class="feature-list">
+                                <li>Works across a wide range of static images</li>
+                                <li>Helps separate camera content from AI artwork</li>
+                                <li>Supports content labeling and policy enforcement</li>
+                            </ul>
+                        </div>
+                        <div class="feature-card align-left">
+                            <div class="feature-icon-circle small">VD</div>
+                            <h3>Video Deepfake Model</h3>
+                            <p>
+                                A model tailored for short video segments, estimating whether a clip is
+                                likely to contain face swaps, lip-sync deepfakes, or AI-replaced subjects.
+                            </p>
+                            <ul class="feature-list">
+                                <li>Analyses sequences of frames instead of single images</li>
+                                <li>Designed for clips, calls, and short-form content</li>
+                                <li>Supports review queues and real-time checks</li>
+                            </ul>
+                        </div>
+                        <div class="feature-card align-left">
+                            <div class="feature-icon-circle small">OR</div>
+                            <h3>Routing & Scoring Layer</h3>
+                            <p>
+                                A thin orchestration layer that selects the right model based on the media
+                                type and returns a unified authenticity score and labels.
+                            </p>
+                            <ul class="feature-list">
+                                <li>Single endpoint for images and video</li>
+                                <li>Media-type routing to the appropriate model</li>
+                                <li>Consistent scoring across all use cases</li>
+                            </ul>
+                        </div>
+                        <div class="feature-card align-left">
+                            <div class="feature-icon-circle small">DP</div>
+                            <h3>Deployment & Portability</h3>
+                            <p>
+                                The runtime is designed to be compact and efficient so it can run as a
+                                hosted SaaS or inside your own infrastructure.
+                            </p>
+                            <ul class="feature-list">
+                                <li>Container-friendly, lightweight runtime</li>
+                                <li>Can be deployed close to your data</li>
+                                <li>Suitable for constrained environments</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="pricing-section">
+                    <div class="pricing-container">
+                        <h2 class="section-title">Pricing Plans</h2>
+                        <p class="pricing-subtitle">
+                            Usage-based pricing with tiers for testing, growth, and enterprise needs.
+                        </p>
+                        <div class="pricing-toggle-row">
+                            <span>Billed Monthly</span>
+                            <label class="switch">
+                                <input type="checkbox" disabled>
+                                <span class="slider"></span>
+                            </label>
+                            <span class="muted">(Yearly billing options available on request)</span>
+                        </div>
+                        <div class="pricing-grid">
+                            <div class="pricing-card">
+                                <h3>Free</h3>
+                                <p class="plan-tagline">For experiments, demos, and early prototypes.</p>
+                                <div class="price">Free</div>
+                                <ul class="pricing-features">
+                                    <li>Includes a small number of scans per month</li>
+                                    <li>Access to all three models</li>
+                                    <li>Basic dashboard access</li>
+                                    <li>Community support</li>
+                                </ul>
+                                <button class="btn-primary btn-full">Start Free</button>
+                            </div>
+                            <div class="pricing-card featured">
+                                <div class="badge-pill">Preferred</div>
+                                <h3>Growth</h3>
+                                <p class="plan-tagline">For products integrating VisionAI into production.</p>
+                                <div class="price">Usage-based</div>
+                                <ul class="pricing-features">
+                                    <li>Higher scan volume suitable for live apps</li>
+                                    <li>Priority API throughput</li>
+                                    <li>Webhook and integration support</li>
+                                    <li>Email and chat support</li>
+                                </ul>
+                                <button class="btn-primary btn-full">Talk to Sales</button>
+                            </div>
+                            <div class="pricing-card">
+                                <h3>Enterprise</h3>
+                                <p class="plan-tagline">For large-scale and regulated environments.</p>
+                                <div class="price">Custom</div>
+                                <ul class="pricing-features">
+                                    <li>Custom scan volume and SLAs</li>
+                                    <li>Dedicated or private deployment options</li>
+                                    <li>On-prem / VPC-friendly architecture</li>
+                                    <li>Dedicated technical contact</li>
+                                </ul>
+                                <button class="btn-primary btn-full">Request Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `,
+            
+            about: `
+                <section class="page-hero">
+                    <div class="hero-container">
+                        <h1>About VisionAI</h1>
+                        <p>Helping you understand where AI has been used in images and video.</p>
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <div class="content-narrow">
+                        <div class="content-card">
+                            <h2>Our Mission</h2>
+                            <p>
+                                VisionAI exists to answer a practical question: “Was AI used here?”
+                                With powerful generative tools, portraits, images, and videos can be
+                                created or altered in seconds. We build tools that help teams detect
+                                AI usage and deepfakes quickly, without heavy infrastructure.
+                            </p>
+                        </div>
+
+                        <div class="content-card">
+                            <h2>What We Focus On</h2>
+                            <p>
+                                Instead of trying to solve every computer vision problem, VisionAI is
+                                focused on a clear authenticity layer for media:
+                            </p>
+                            <ul class="content-list">
+                                <li>Portrait authenticity for profile photos and identity checks</li>
+                                <li>AI-usage detection in generic images and graphics</li>
+                                <li>Deepfake detection for short-form video and clips</li>
+                                <li>Simple scoring and labels to plug into existing workflows</li>
+                            </ul>
+                            <p>
+                                The models are designed to be small and efficient, so they can be used
+                                as a hosted service or brought closer to where your data lives.
+                            </p>
+                        </div>
+
+                        <div class="content-card">
+                            <h2>Who We Work With</h2>
+                            <p>
+                                VisionAI is built for teams that need an extra layer of confidence around media:
+                            </p>
+                            <ul class="content-list">
+                                <li>Content platforms moderating uploads and user profiles</li>
+                                <li>Fintech and KYC flows checking portrait authenticity</li>
+                                <li>Newsrooms and investigative teams reviewing visual evidence</li>
+                                <li>Enterprises monitoring brand and campaign assets</li>
+                            </ul>
+                        </div>
+
+                        <div class="content-card">
+                            <h2>Our Approach</h2>
+                            <div class="values-grid">
+                                <div class="value-item">
+                                    <h3>Focused</h3>
+                                    <p>We specialise in AI-usage and deepfake detection, not general CV tasks.</p>
+                                </div>
+                                <div class="value-item">
+                                    <h3>Portable</h3>
+                                    <p>The models and runtime are designed to run in constrained and cloud-native environments.</p>
+                                </div>
+                                <div class="value-item">
+                                    <h3>Transparent</h3>
+                                    <p>We return clear scores and labels so you can build your own policies on top.</p>
+                                </div>
+                                <div class="value-item">
+                                    <h3>Practical</h3>
+                                    <p>We care about real-world latency, throughput, and integration effort as much as accuracy.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `,
+            
+            'how-it-works': `
+                <section class="page-hero">
+                    <div class="hero-container">
+                        <h1>How It Works</h1>
+                        <p>Three models behind a single API for image and video authenticity.</p>
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <div class="steps-container">
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <h3>Send Media to the API</h3>
+                            <p>
+                                Send images or short video clips to VisionAI using the dashboard,
+                                REST API, or SDK. The service accepts common formats and handles
+                                basic preprocessing for you.
+                            </p>
+                            <div class="step-details">
+                                <h4>Ingestion Options</h4>
+                                <ul>
+                                    <li>Drag-and-drop upload in the web console</li>
+                                    <li>Single or batch REST endpoints for media</li>
+                                    <li>Signed URLs from your own storage</li>
+                                    <li>Client or server-side integration via SDKs</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <h3>Multi-Model Analysis</h3>
+                            <p>
+                                The platform routes the request to the appropriate model. Portrait
+                                images are sent to the portrait model, generic images to the AI-usage
+                                model, and video clips to the deepfake model.
+                            </p>
+                            <div class="step-details">
+                                <h4>Model Responsibilities</h4>
+                                <ul>
+                                    <li>Portrait model checks whether human portraits look captured or synthetic</li>
+                                    <li>Image model estimates AI usage in non-portrait images</li>
+                                    <li>Video model analyses frame sequences for deepfake patterns</li>
+                                    <li>Routing is automatic based on media type and configuration</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step-card">
+                            <div class="step-number">3</div>
+                            <h3>Signal & Metadata Checks</h3>
+                            <p>
+                                In parallel with model predictions, the system can inspect basic file
+                                signals, such as format and simple metadata, to enrich the final result.
+                            </p>
+                            <div class="step-details">
+                                <h4>Signals Included</h4>
+                                <ul>
+                                    <li>File type and resolution checks</li>
+                                    <li>Basic metadata presence and consistency</li>
+                                    <li>Simple compression and re-encoding indicators</li>
+                                    <li>Optional policy hooks for your own rules</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step-card">
+                            <div class="step-number">4</div>
+                            <h3>Unified Scores & Labels</h3>
+                            <p>
+                                VisionAI combines the model output and available signals to return a
+                                simple, unified response that is easy to work with in any product.
+                            </p>
+                            <div class="step-details">
+                                <h4>Output Format</h4>
+                                <ul>
+                                    <li>JSON response with scores for “portrait”, “AI-image”, or “deepfake” use cases</li>
+                                    <li>Clear labels such as “likely AI-generated” or “likely real”</li>
+                                    <li>Optional per-model scores for more advanced routing</li>
+                                    <li>Designed to plug into queues, dashboards, or automated workflows</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="tech-section">
+                    <div class="tech-container">
+                        <h2 class="section-title">Under the Hood</h2>
+                        <p class="tech-subtitle">
+                            VisionAI combines three specialised models with a light orchestration layer.
+                        </p>
+                        <div class="tech-grid">
+                            <div class="tech-card">
+                                <h3>Portrait Authenticity Model</h3>
+                                <p>
+                                    A model tuned for human faces and portrait-style images, focusing on
+                                    signals that distinguish real captures from synthetic portraits.
+                                </p>
+                            </div>
+                            <div class="tech-card">
+                                <h3>Image AI-Usage Model</h3>
+                                <p>
+                                    A compact model for generic images, trained to identify when AI has
+                                    likely been involved in generating or heavily editing visual content.
+                                </p>
+                            </div>
+                            <div class="tech-card">
+                                <h3>Video Deepfake Model</h3>
+                                <p>
+                                    A model that processes sequences of frames to spot temporal artifacts,
+                                    face swaps, and other patterns common to deepfake video.
+                                </p>
+                            </div>
+                            <div class="tech-card">
+                                <h3>Orchestration & Scoring Layer</h3>
+                                <p>
+                                    A lightweight service that routes media to the correct model, combines
+                                    outputs, and exposes a stable API that fits into existing systems.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `
+        };
+
+        // Load page function
+        function loadPage(pageName, clickedLink = null) {
+            const container = document.getElementById('page-container');
+            container.style.opacity = '0';
+
+            setTimeout(() => {
+                container.innerHTML = pages[pageName] || pages['home'];
+                container.style.opacity = '1';
+
+                // Update active nav link
+                const navLinks = document.querySelectorAll('.nav-link');
+                navLinks.forEach(link => {
+                    if (link.dataset.page === pageName) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+
+                // Close mobile nav on selection
+                const navLinksContainer = document.getElementById('nav-links');
+                if (navLinksContainer.classList.contains('open')) {
+                    navLinksContainer.classList.remove('open');
+                }
+
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 200);
+        }
+
+        // Load home page on initial load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadPage('home');
+        });
+
+        // Mobile nav toggle
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinksEl = document.getElementById('nav-links');
+
+        navToggle.addEventListener('click', () => {
+            navLinksEl.classList.toggle('open');
+        });
+
+        // Background canvas animation (no gradients)
+        const bgCanvas = document.getElementById('bg-canvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        let points = [];
+
+        function resizeCanvas() {
+            const dpr = window.devicePixelRatio || 1;
+            bgCanvas.width = window.innerWidth * dpr;
+            bgCanvas.height = window.innerHeight * dpr;
+            bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function initPoints() {
+            const count = 45;
+            points = [];
+            for (let i = 0; i < count; i++) {
+                points.push({
+                    x: Math.random() * window.innerWidth,
+                    y: Math.random() * window.innerHeight,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: (Math.random() - 0.5) * 0.4
+                });
+            }
+        }
+
+        function animate() {
+            bgCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+            const maxDist = 140;
+
+            // Draw connections
+            for (let i = 0; i < points.length; i++) {
+                for (let j = i + 1; j < points.length; j++) {
+                    const dx = points[i].x - points[j].x;
+                    const dy = points[i].y - points[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < maxDist) {
+                        const alpha = 1 - dist / maxDist;
+                        bgCtx.beginPath();
+                        bgCtx.moveTo(points[i].x, points[i].y);
+                        bgCtx.lineTo(points[j].x, points[j].y);
+                        bgCtx.strokeStyle = `rgba(37, 99, 235, ${0.25 * alpha})`;
+                        bgCtx.lineWidth = 1;
+                        bgCtx.stroke();
+                    }
+                }
+            }
+
+            // Draw points and update positions
+            for (let p of points) {
+                bgCtx.beginPath();
+                bgCtx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+                bgCtx.fillStyle = '#38bdf8';
+                bgCtx.fill();
+
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > window.innerWidth) p.vx *= -1;
+                if (p.y < 0 || p.y > window.innerHeight) p.vy *= -1;
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        resizeCanvas();
+        initPoints();
+        animate();
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initPoints();
+        });
+    </script>
+
+    <!-- CSS (unchanged) -->
+    <style>
+        :root {
+            --bg-main: #050816;
+            --bg-elevated: #070b16;
+            --primary: #2563eb;
+            --accent: #f97316;
+            --text-main: #e5e7eb;
+            --text-muted: #9ca3af;
+            --border-soft: #1f2937;
+            --card-border: #111827;
+            --radius-lg: 1.2rem;
+            --radius-xl: 1.6rem;
+            --shadow-soft: 0 18px 45px rgba(3, 7, 18, 0.9);
+            --card-bg: #020617;
+            --card-elevated: #020818;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            scroll-behavior: smooth;
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Background canvas */
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-color: var(--bg-main);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            background-color: rgba(5, 8, 22, 0.96);
+            backdrop-filter: blur(18px);
+            padding: 0.75rem 1.5rem;
+            z-index: 1000;
+            border-bottom: 1px solid #0f172a;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f9fafb;
+            cursor: pointer;
+            letter-spacing: 0.06em;
+        }
+
+        .logo-mark {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 0 1px #020617;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-main);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.93rem;
+            opacity: 0.9;
+        }
+
+        .nav-link:hover {
+            background-color: #020617;
+            opacity: 1;
+        }
+
+        .nav-link.active {
+            background-color: #020617;
+            color: #f9fafb;
+            border: 1px solid var(--primary);
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.6rem 1.4rem;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.94rem;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+            box-shadow: 0 14px 30px rgba(37, 99, 235, 0.55);
+            white-space: nowrap;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            background-color: #1d4ed8;
+            box-shadow: 0 22px 45px rgba(37, 99, 235, 0.7);
+        }
+
+        .btn-large {
+            font-size: 1rem;
+            padding: 0.9rem 2.1rem;
+        }
+
+        .btn-full {
+            width: 100%;
+            margin-top: 1.4rem;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-main);
+            padding: 0.55rem 1.2rem;
+            border: 1px solid #4b5563;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+
+        .btn-secondary:hover {
+            background-color: #020617;
+            border-color: var(--accent);
+            color: #f9fafb;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: transparent;
+            border: 1px solid #4b5563;
+            border-radius: 999px;
+            padding: 0.35rem 0.5rem;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 16px;
+            height: 2px;
+            background-color: #e5e7eb;
+            border-radius: 999px;
+        }
+
+        /* Page Container */
+        #page-container {
+            transition: opacity 0.2s ease;
+            padding-top: 80px;
+        }
+
+        /* Base Layout */
+        section {
+            position: relative;
+        }
+
+        .hero {
+            padding: 70px 1.8rem 60px;
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-left {
+            position: relative;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            border: 1px solid #1f2937;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+            background-color: #020617;
+        }
+
+        .badge::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background-color: var(--accent);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 4vw, 3.4rem);
+            margin-bottom: 1.1rem;
+            line-height: 1.1;
+            color: #f9fafb;
+        }
+
+        .hero p {
+            font-size: 1.03rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .metric-card {
+            padding: 0.9rem 1.2rem;
+            border-radius: 1rem;
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            min-width: 140px;
+        }
+
+        .metric-value {
+            display: block;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #f9fafb;
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .hero-right {
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image-card {
+            width: 100%;
+            max-width: 380px;
+            background-color: var(--card-elevated);
+            border-radius: var(--radius-xl);
+            padding: 1.2rem;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--card-border);
+        }
+
+        .hero-image-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background-color: var(--accent);
+        }
+
+        .hero-image-split {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .split-column {
+            background-color: #020617;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            border: 1px solid var(--card-border);
+        }
+
+        .split-column h3 {
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            color: #f9fafb;
+        }
+
+        .img-placeholder {
+            border-radius: 0.8rem;
+            background-color: #020617;
+            border: 1px solid #1f2937;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .img-placeholder-alt {
+            border-color: var(--accent);
+        }
+
+        .img-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.35rem 0.7rem;
+            border-radius: 999px;
+            border: 1px solid #4b5563;
+            color: var(--text-main);
+        }
+
+        .confidence {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .hero-image-footer {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            border-top: 1px solid #111827;
+            padding-top: 0.6rem;
+        }
+
+        /* Generic sections */
+        .section-header {
+            max-width: 1100px;
+            margin: 0 auto 2.2rem;
+            padding: 0 1.8rem;
+        }
+
+        .section-header.centered {
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-size: 1.9rem;
+            margin-bottom: 0.5rem;
+            color: #f9fafb;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 520px;
+        }
+
+        .section-header.centered p {
+            margin: 0 auto;
+        }
+
+        .features-preview {
+            padding: 40px 1.8rem 60px;
+        }
+
+        .features-grid,
+        .features-grid-large {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.9rem;
+        }
+
+        .feature-card {
+            background-color: var(--card-bg);
+            padding: 1.8rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            text-align: center;
+            position: relative;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 60px rgba(3, 7, 18, 0.95);
+            border-color: var(--primary);
+        }
+
+        .feature-card.align-left {
+            text-align: left;
+        }
+
+        .feature-icon-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
+            border: 1px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #f9fafb;
+            margin: 0 auto 1rem;
+        }
+
+        .feature-icon-circle.small {
+            margin: 0 0 0.8rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.6rem;
+            color: #f9fafb;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.97rem;
+            line-height: 1.7;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 0.9rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .feature-list li {
+            padding-left: 1rem;
+            position: relative;
+            margin-bottom: 0.4rem;
+        }
+
+        .feature-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.6rem;
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background-color: var(--accent);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 70px 1.8rem 80px;
+        }
+
+        .cta-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-elevated);
+            padding: 2.8rem 2.2rem;
+            border-radius: 2rem;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+            color: #f9fafb;
+        }
+
+        .cta-content p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 1.8rem;
+            max-width: 560px;
+            margin-inline: auto;
+        }
+
+        .cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 50px 1.8rem 70px;
+        }
+
+        .content-narrow {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .content-card {
+            background-color: var(--card-bg);
+            padding: 2.1rem 2.2rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--card-border);
+            margin-bottom: 2.2rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .content-card h2 {
+            font-size: 1.6rem;
+            margin-bottom: 0.9rem;
+            color: #f9fafb;
+        }
+
+        .content-card p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 0.98rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .content-list {
+            color: var(--text-muted);
+            line-height: 1.9;
+            font-size: 0.96rem;
+            margin-left: 1.2rem;
+            margin-top: 0.4rem;
+        }
+
+        .content-list li {
+            margin-bottom: 0.4rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.2rem;
+        }
+
+        .value-item h3 {
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+            font-size: 1rem;
+        }
+
+        .value-item p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 60px 1.8rem 80px;
+        }
+
+        .pricing-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 0.2rem;
+            color: #f9fafb;
+        }
+
+        .pricing-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 540px;
+            margin: 0 auto 2rem;
+            font-size: 0.98rem;
+        }
+
+        .pricing-toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-bottom: 2.3rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .pricing-toggle-row .muted {
+            opacity: 0.8;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 42px;
+            height: 22px;
+        }
+
+        .switch input {
+            display: none;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: default;
+            inset: 0;
+            background-color: #020617;
+            border-radius: 999px;
+            border: 1px solid #4b5563;
+            transition: 0.2s;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 2px;
+            background-color: #e5e7eb;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(16px);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .pricing-card {
+            background-color: var(--card-bg);
+            padding: 2rem 1.8rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            transform: translateY(0);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 24px 60px rgba(3, 7, 18, 0.95);
+            border-color: var(--primary);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--accent);
+        }
+
+        .badge-pill {
+            position: absolute;
+            top: 1.1rem;
+            right: 1.3rem;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.7rem;
+            border-radius: 999px;
+            border: 1px solid #e5e7eb;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background-color: #020617;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.3rem;
+            color: #f9fafb;
+        }
+
+        .plan-tagline {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .price {
+            font-size: 2.3rem;
+            font-weight: 700;
+            margin: 0.7rem 0;
+            color: #f9fafb;
+        }
+
+        .price span {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 1.2rem 0 0.4rem;
+            text-align: left;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .pricing-features li {
+            padding: 0.5rem 0;
+        }
+
+        /* Steps / How It Works */
+        .steps-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .step-card {
+            background-color: var(--card-bg);
+            padding: 2.1rem 2.2rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--card-border);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            background-color: var(--primary);
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #f9fafb;
+        }
+
+        .step-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.7rem;
+            color: #f9fafb;
+        }
+
+        .step-card > p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 0.96rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .step-details {
+            background-color: #020617;
+            padding: 1.3rem 1.3rem 1.1rem;
+            border-radius: 0.9rem;
+            border: 1px solid #111827;
+        }
+
+        .step-details h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 0.93rem;
+        }
+
+        .step-details ul {
+            list-style: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .step-details li {
+            padding: 0.35rem 0;
+            padding-left: 1.3rem;
+            position: relative;
+        }
+
+        .step-details li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.6rem;
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background-color: var(--accent);
+        }
+
+        /* Tech Section */
+        .tech-section {
+            padding: 50px 1.8rem 80px;
+        }
+
+        .tech-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .tech-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            max-width: 520px;
+            margin: 0.3rem auto 2rem;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .tech-card {
+            background-color: var(--card-bg);
+            padding: 1.6rem 1.5rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .tech-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #f9fafb;
+        }
+
+        .tech-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Page Hero */
+        .page-hero {
+            padding: 100px 1.8rem 40px;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 2.2rem;
+            color: #f9fafb;
+            margin-bottom: 0.6rem;
+        }
+
+        .page-hero p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid #0f172a;
+            padding: 30px 1.8rem 20px;
+            background-color: #020617;
+            margin-top: 40px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1.6rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+            color: #f9fafb;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            font-size: 0.85rem;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.4rem;
+        }
+
+        .footer-section a {
+            text-decoration: none;
+            color: var(--text-muted);
+            transition: color 0.18s ease;
+        }
+
+        .footer-section a:hover {
+            color: #f9fafb;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px solid #020617;
+            padding-top: 0.7rem;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 2.5rem;
+            }
+
+            .hero {
+                padding-top: 90px;
+            }
+
+            .hero-right {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                align-items: center;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 58px;
+                left: 0;
+                right: 0;
+                background-color: #020617;
+                padding: 0.7rem 1.3rem 0.9rem;
+                flex-direction: column;
+                gap: 0.3rem;
+                transform: translateY(-200%);
+                opacity: 0;
+                visibility: hidden;
+                transition: transform 0.2s ease, opacity 0.2s ease, visibility 0.2s ease;
+                border-bottom: 1px solid #020617;
+            }
+
+            .nav-links.open {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .nav-buttons .btn-secondary {
+                display: none;
+            }
+
+            .nav-buttons .btn-primary {
+                display: none;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .hero {
+                padding-left: 1.2rem;
+                padding-right: 1.2rem;
+            }
+
+            .cta-content {
+                padding-inline: 1.6rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .metric-card {
+                flex: 1 1 100%;
+            }
+
+            .hero-image-card {
+                max-width: 100%;
+            }
+        }
+    </style>
+</body>
+</html>
